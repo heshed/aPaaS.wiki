@@ -24,6 +24,8 @@ Istio Pilot, Nelson, SmartStack, [go-control-plane](https://github.com/envoyprox
 - Service discovery
 - Sidecar proxy configuration APIs
 
+### k8s 로컬 개발
+- https://github.com/garden-io/garden
 
 ### ref
 
