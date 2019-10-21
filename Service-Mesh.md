@@ -26,6 +26,7 @@ Istio Pilot, Nelson, SmartStack, [go-control-plane](https://github.com/envoyprox
 
 ### k8s 로컬 개발
 - https://github.com/garden-io/garden
+- https://github.com/kubernetes-sigs/kind
 
 ### ref
 
