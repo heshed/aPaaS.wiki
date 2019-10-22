@@ -16,6 +16,7 @@ envoy, haproxy, nginx, linkerd, Traefik
 
 ### control plane
 data plane 을 설정하고 관리하는 시스템
+
 Istio Pilot, Nelson, SmartStack, [go-control-plane](https://github.com/envoyproxy/go-control-plane)
 
 - The human...
@@ -23,6 +24,17 @@ Istio Pilot, Nelson, SmartStack, [go-control-plane](https://github.com/envoyprox
 - Workload scheduler
 - Service discovery
 - Sidecar proxy configuration APIs
+
+### control plane product
+- https://www.infoq.com/news/2019/01/aws-app-mesh
+- https://www.infoq.com/articles/azure-service-fabric-mesh
+- https://www.infoq.com/news/2018/12/envoycon-ebay-edge
+- https://www.infoq.com/news/2018/12/envoycon-service-mesh
+
+- https://istio.io/docs/reference/config/istio.networking.v1alpha3/#Gateway
+- https://github.com/solo-io/gloo
+- https://github.com/projectcontour/contour
+
 
 ### Envoy
 
@@ -76,6 +88,10 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 ![Gloo ADS](https://miro.medium.com/max/1874/1*kFmqZNCgSXQUGXgOVAKQZA.gif)
 
 
+# Istio
+
+- [List of applications incompatible with Istio]
+
 ### k8s 로컬 개발
 - https://github.com/garden-io/garden
 - https://github.com/kubernetes-sigs/kind
@@ -89,3 +105,5 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 * https://medium.com/solo-io/building-a-control-plane-for-envoy-7524ceb09876
 
 [ADS]: https://github.com/envoyproxy/data-plane-api/blob/master/envoy/api/v2/discovery.proto
+[List of applications incompatible with Istio]: https://github.com/istio/istio/issues/14743
+
