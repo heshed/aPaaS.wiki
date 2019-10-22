@@ -71,6 +71,11 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 - Zone
   - AWS의 가용성 Zone (AZ), GCP의 Zone.
 
+### Envoy proxy 시스템 가안
+
+![Gloo ADS](https://miro.medium.com/max/1874/1*kFmqZNCgSXQUGXgOVAKQZA.gif)
+
+
 ### k8s 로컬 개발
 - https://github.com/garden-io/garden
 - https://github.com/kubernetes-sigs/kind
