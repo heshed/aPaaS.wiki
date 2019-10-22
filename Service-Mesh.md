@@ -48,17 +48,28 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 
 ### Envoy 용어
 
-- Cluster: Cluster는 Envoy가 연결하는 논리적으로 유사한 엔드포인트의 그룹입니다.v2에서 RDS는 Cluster를 가리키며 CDS는 Cluster 구성을 제공하고 Envoy는 EDS를 통해 Cluster 구성원을 발견합니다.
-- Downstream: Downstream 호스트가 Envoy에 연결하고, 요청을 보내고, 응답을 수신합니다.
-- Endpoint: Endpoint은 하나 이상의 Cluster의 구성원인 Upstream 호스트입니다. Endpoint는 EDS를 통해 발견된다.
-- Listener : Listener는 명명된 네트워크 위치 (예 : 포트, 유닉스 도메인 소켓 등)입니다. downstream 클라이언트에 의해 연결될 수 있는 네트워크 위치입니다. Envoy는 하류 호스트가 연결하는 하나 이상의 Listener를 노출합니다.
-- Locality: Envoy 인스턴스 또는 Endpoint이 실행되는 위치. 여기에는 zone, zone 및 sub-zone 식별이 포함됩니다.
-- Management server: v2 Envoy API를 구현하는 논리 서버. 이것은 복제 / 절단 될 수 있고 다른 xDS API에 사용되는 API가 다른 물리적 시스템에서 구현 될 수 있기 때문에 반드시 단일 물리적 기계는 아닙니다.
-- Region: Zone이 위치한 지리적 zone.
-- Sub-zone: Envoy 인스턴스 또는 Endpoint이 실행되는 zone 내의 위치입니다. 이를 통해 Zone 내에서 여러 개의 로드 밸런싱 대상을 사용할 수 있습니다.
-- Upstream: Upstream 호스트는 Envoy의 연결과 요청을 수신하고 응답을 반환한다.
-- xDS : CDS / EDS / HDS / LDS / RLS / RDS / SDS API.
-- Zone : AWS의 가용성 Zone (AZ), GCP의 Zone.
+- Cluster
+  - Cluster는 Envoy가 연결하는 논리적으로 유사한 엔드포인트의 그룹입니다.v2에서 RDS는 Cluster를 가리키며 CDS는 Cluster 구성을 제공하고 Envoy는 EDS를 통해 Cluster 구성원을 발견합니다.
+- Downstream
+  - Downstream 호스트가 Envoy에 연결하고, 요청을 보내고, 응답을 수신합니다.
+- Endpoint
+  - Endpoint은 하나 이상의 Cluster의 구성원인 Upstream 호스트입니다. Endpoint는 EDS를 통해 발견됩니다.
+- Listener
+  - Listener는 명명된 네트워크 위치 (예 : 포트, 유닉스 도메인 소켓 등)입니다. downstream 클라이언트에 의해 연결될 수 있는 네트워크 위치입니다. Envoy는 downstream 호스트가 연결하는 하나 이상의 Listener를 노출합니다.
+- Locality
+  - Envoy 인스턴스 또는 Endpoint이 실행되는 위치. 여기에는 zone, zone 및 sub-zone 식별이 포함됩니다.
+- Management server
+  - v2 Envoy API를 구현하는 논리 서버. 이것은 복제 / 절단 될 수 있고 다른 xDS API에 사용되는 API가 다른 물리적 시스템에서 구현 될 수 있기 때문에 반드시 단일 물리적 기계는 아닙니다.
+- Region
+  - Zone이 위치한 지리적 zone.
+- Sub-zone
+  - Envoy 인스턴스 또는 Endpoint이 실행되는 zone 내의 위치입니다. 이를 통해 Zone 내에서 여러 개의 로드 밸런싱 대상을 사용할 수 있습니다.
+- Upstream
+  - Upstream 호스트는 Envoy의 연결과 요청을 수신하고 응답을 반환한다.
+- xDS
+  - CDS / EDS / HDS / LDS / RLS / RDS / SDS API.
+- Zone
+  - AWS의 가용성 Zone (AZ), GCP의 Zone.
 
 ### k8s 로컬 개발
 - https://github.com/garden-io/garden
