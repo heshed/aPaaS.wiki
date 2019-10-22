@@ -80,5 +80,7 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 * https://cloud.google.com/istio/
 * https://dzone.com/articles/istio-service-mesh-the-step-by-step-guide-part-2-t
 * https://medium.com/@jwlee98/gcp-gke-%EC%B0%A8%EA%B7%BC-%EC%B0%A8%EA%B7%BC-%EC%95%8C%EC%95%84%EB%B3%B4%EA%B8%B0-7%ED%83%84-istio-%EB%A1%9C-%ED%95%98%EB%8A%94-service-mesh-9e9363945cbb
+* https://www.infoq.com/articles/ambassador-api-gateway-kubernetes/
+* https://medium.com/solo-io/building-a-control-plane-for-envoy-7524ceb09876
 
 [ADS]: https://github.com/envoyproxy/data-plane-api/blob/master/envoy/api/v2/discovery.proto
