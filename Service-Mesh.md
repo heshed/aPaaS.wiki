@@ -88,9 +88,11 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 ![Gloo ADS](https://miro.medium.com/max/1874/1*kFmqZNCgSXQUGXgOVAKQZA.gif)
 
 
-# Istio
+## Istio
 
 - [List of applications incompatible with Istio]
+- [istio-around-everything-else]
+
 
 ### k8s 로컬 개발
 - https://github.com/garden-io/garden
@@ -106,4 +108,4 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 
 [ADS]: https://github.com/envoyproxy/data-plane-api/blob/master/envoy/api/v2/discovery.proto
 [List of applications incompatible with Istio]: https://github.com/istio/istio/issues/14743
-
+[istio-around-everything-else]: https://rinormaloku.com/series/istio-around-everything-else/
