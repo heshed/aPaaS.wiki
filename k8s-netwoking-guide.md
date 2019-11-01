@@ -5,13 +5,13 @@
 
 ### Kubernetes Networking Model
 
-모든 Pod은 고유의 IP를 가진다.
-Pod IP는 Pod 내부의 모든 컨테이너와 공유한다. 그리고 모든 다른 Pod들과 routable 하다.
-k8s노드에서 구동되는 어떤 정지 컨테이너들은("pause" containers) sandbox 컨테이너라 부르고, 유일한 job은 network namespace (netns, pod내부의 모든 컨테이너들에게 공유됨)를 보존하고 유지하는 역할이다. 
+- 모든 Pod은 고유의 IP를 가진다.
+- Pod IP는 Pod 내부의 모든 컨테이너와 공유한다. 그리고 모든 다른 Pod들과 routable 하다.
+- k8s노드에서 구동되는 어떤 정지 컨테이너들은("pause" containers) sandbox 컨테이너라 부르고, 유일한 job은 network namespace (netns, pod내부의 모든 컨테이너들에게 공유됨)를 보존하고 유지하는 역할이다. 
 ( https://www.ianlewis.org/en/almighty-pause-container )
-pod IP는 컨테이너가 죽거나 새로운 컨테이너로 대체된다고 해도 변하지 않는다.
-IP-per-pod 모델의 큰 장점은 호스트 내에서 ip/port 충돌이 절대 발생하지 않으며, 어플리케이션이 어떤 포트를 사용하는지 염려할 일이 없다는 것이다.
-k8s의 유일한 요구사항은 Pod IP들이 다른 모든 pod들에게 어떤 노드들이든 routable/accessible 한지 여부이다.
+- pod IP는 컨테이너가 죽거나 새로운 컨테이너로 대체된다고 해도 변하지 않는다.
+- IP-per-pod 모델의 큰 장점은 호스트 내에서 ip/port 충돌이 절대 발생하지 않으며, 어플리케이션이 어떤 포트를 사용하는지 염려할 일이 없다는 것이다.
+- k8s의 유일한 요구사항은 Pod IP들이 다른 모든 pod들에게 어떤 노드들이든 routable/accessible 한지 여부이다.
 
 ### Intra-node communication
 
