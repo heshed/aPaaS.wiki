@@ -95,6 +95,8 @@ XDS의 업데이트 순서를 세밀하게 셋팅하기 위해서 [ADS](Aggregat
 
 
 ### k8s 로컬 개발
+- https://github.com/GoogleContainerTools/skaffold (압도적)
+- https://github.com/windmilleng/tilt
 - https://github.com/garden-io/garden
 - https://github.com/kubernetes-sigs/kind
 
