@@ -111,25 +111,24 @@ flannel은 가상확장 LAN (VXLAN)의 구현인데, 리눅스에게 있어서�
 1. 패킷이 `eth0`에 `pod1`의 netns를 떠나 `vethxxx`의 root netns 로 진입한다.
 2. 패킷이 `cbr0` 에 들어와 APR 리퀘스트를 통해 목적지를 찾는다.
 3. 
-  1. 노드의 누구도 `pod4`에 대한 IP 주소를 가지고 있지 않기 때문에 브릿지가 `flannel0`으로 패킷을 보낸다.
+    1. 노드의 누구도 `pod4`에 대한 IP 주소를 가지고 있지 않기 때문에 브릿지가 `flannel0`으로 패킷을 보낸다.
 노드의 라우트 테이블이 `flannel0`의 pod 네트워크 range에 대해서 타겟으로 설정 구성되어 있기 때문이다.
-  2. flanneld 데몬은 모든 pod IP를 알고 있는 k8s apiserver 또는 etcd를 호출하여, 어떤 노드에 속하는지를 알아낸다.
+    2. flanneld 데몬은 모든 pod IP를 알고 있는 k8s apiserver 또는 etcd를 호출하여, 어떤 노드에 속하는지를 알아낸다.
   flannel은 pod IP -> 노드 IP의 맵핑을 만들어낸다. (in userspace)
 
-  `flannel0` 이 이 패킷을 잡아서 UDP 패킷 + extra 헤더를 만들고, source 와 destination IP를 관련 노드로 변경하여
-  특별한 vxlan port 로 보낸다. (일반적으로 8472 포트)
+    `flannel0` 이 이 패킷을 잡아서 UDP 패킷 + extra 헤더를 만들고, source 와 destination IP를 관련 노드로 변경하여 특별한 vxlan port 로 보낸다. (일반적으로 8472 포트)
 
-  ![](https://cdn-images-1.medium.com/max/800/1*85eyU_ZNZbJXTBrqklRyLg.png)
+    ![](https://cdn-images-1.medium.com/max/800/1*85eyU_ZNZbJXTBrqklRyLg.png)
 
-  맵핑이 유저스페이스(userspace)에 있다 해도, 실제적인 캡슐화와 데이터 플로우는 커널 스페이스에서 이루어진다. 따라서 상당히 빠르다.
+    맵핑이 유저스페이스(userspace)에 있다 해도, 실제적인 캡슐화와 데이터 플로우는 커널 스페이스에서 이루어진다. 따라서 상당히 빠르다.
 
-  3. 캡슐화된 패킷은 노드 트래픽의 라우팅에 속해 있기 때문에 `eth0` 으로 보내진다.
+    3. 캡슐화된 패킷은 노드 트래픽의 라우팅에 속해 있기 때문에 `eth0` 으로 보내진다.
 4. 패킷은 노드 IP를 source, destination 으로 하고 노드를 떠난다.
 5. 클라우드 프로바이더 라우트 테이블은 노드간의 라우트 트래픽이 어떤 방식인지를 이미 알고 있어서 목적지 `node2`에 패킷을 보낸다.
 6.
-  1. 패킷이 `node2`의 `eth0`에 도착한다. 포트가 특별한 `vxlan` 포트이기 때문에 커널은 패킷을 `flannel0` 으로 보낸다.
-  2.`flannel0` 은 패킷의 캡슐화를 풀고, root netns (network namespace)으로 되돌려 보낸다(emit it back)
-  3. IP 포워딩이 가능하므로 커널은 `cbr0`으로 보내 라우트 테이블을 참조하게 한다.
+    1. 패킷이 `node2`의 `eth0`에 도착한다. 포트가 특별한 `vxlan` 포트이기 때문에 커널은 패킷을 `flannel0` 으로 보낸다.
+    2.`flannel0` 은 패킷의 캡슐화를 풀고, root netns (network namespace)으로 되돌려 보낸다(emit it back)
+    3. IP 포워딩이 가능하므로 커널은 `cbr0`으로 보내 라우트 테이블을 참조하게 한다.
 7. 브릿지가 패킷을 잡아 APR 리퀘스트를 만들어 `vethyyy` 에 속한 IP임을 찾는다.
 8. 패킷이 pipe-pair를 가로질러 `pod4`에 도달한다.
 
