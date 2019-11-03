@@ -127,7 +127,7 @@ flannel은 가상확장 LAN (VXLAN)의 구현인데, 리눅스에게 있어서�
 5. 클라우드 프로바이더 라우트 테이블은 노드간의 라우트 트래픽이 어떤 방식인지를 이미 알고 있어서 목적지 `node2`에 패킷을 보낸다.
 6.
     1. 패킷이 `node2`의 `eth0`에 도착한다. 포트가 특별한 `vxlan` 포트이기 때문에 커널은 패킷을 `flannel0` 으로 보낸다.
-    2.`flannel0` 은 패킷의 캡슐화를 풀고, root netns (network namespace)으로 되돌려 보낸다(emit it back)
+    2. `flannel0` 은 패킷의 캡슐화를 풀고, root netns (network namespace)으로 되돌려 보낸다(emit it back)
     3. IP 포워딩이 가능하므로 커널은 `cbr0`으로 보내 라우트 테이블을 참조하게 한다.
 7. 브릿지가 패킷을 잡아 APR 리퀘스트를 만들어 `vethyyy` 에 속한 IP임을 찾는다.
 8. 패킷이 pipe-pair를 가로질러 `pod4`에 도달한다.
