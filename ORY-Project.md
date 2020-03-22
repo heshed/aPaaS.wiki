@@ -68,3 +68,9 @@ $ curl http://localhost:4466/engines/acp/ory/exact/policies
 $ curl http://localhost:4466/engines/acp/ory/exact/roles
 ```
 
+## ORY Keto
+
+Open Policy Agent 엔진을 사용
+- https://github.com/open-policy-agent/opa
+- https://www.openpolicyagent.org/docs/latest/
+
