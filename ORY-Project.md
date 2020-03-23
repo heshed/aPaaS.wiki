@@ -88,35 +88,61 @@ ACL 구성
   - 리소스에 대한 접근제어 허용여부 (임의의 값 셋팅 가능)
 
 
-- ory policy
+- ory policies
 ```json
-{
-  "subjects": ["role:kakao.com:owner"],
+[{
+  "subjects": ["role:owner"],
   "resources": [
-    "resources:kakao.com:member",
-    "resources:kakao.com:service",
-    "resources:kakao.com:collection",
-    "resources:kakao.com:member",
+    "resources:member",
+    "resources:service",
+    "resources:collection"
   ],
   "actions": ["delete", "create", "read", "modify"],
   "effect": "allow"
+},
+{
+  "subjects": ["role:admin"],
+  "resources": [
+    "resources:service",
+    "resources:collection"
+  ],
+  "actions": ["delete", "create", "read", "modify"],
+  "effect": "allow"
+},
+{
+  "subjects": ["role:admin"],
+  "resources": [
+    "resources:member"
+  ],
+  "actions": ["read"],
+  "effect": "allow"
+},
+{
+  "subjects": ["role:user"],
+  "resources": [
+    "resources:member",
+    "resources:service",
+    "resources:collection"
+  ],
+  "actions": ["read"],
+  "effect": "allow"
 }
+]
 ```
 
 RBAC 와 정확히 매칭되지 않기 때문에 RBAC 룰과 비슷한 효과를 내려면
-subjects를 identity 로 활용하지 않고 role name 으로 정의하고,
-identity -> role 은 별도의 유저 프로파일로 저장하여 role 로 찾아오는 방법이 있을 듯 하다.
-keto 서버 이외에 user:role을 가지고 있는 identity provider가 필요하겠다.
+https://www.ory.sh/docs/keto/sdk/api#get-an-ory-access-control-policy-role
+roles 에 role-member 데이터로 그룹화한 role 을 생성하고, policy api 에 
+subjects에 role 그룹을 지정해주는 방식으로 진행하면 되겠다.
 
 member 데이터
 - 키 member:kakao.com:heshed
 ```json
-{
-  "id": ["role:kakao.com:owner"],
-  "description": "kakaoenterprise member",
-  "created_at": 343434343,
-  "roles": [ "role:kakao.com:owner", "role:kakao.com:admin"]
-}
+[
+  {"id": "role:owner", "members": ["member:kakao.com:heshed", "member:kakao.com:heshed2"]},
+  {"id": "role:admin", "members": ["member:kakao.com:heshed", "member:kakao.com:heshed2"]}
+  {"id": "role:user", "members": ["member:kakao.com:heshed", "member:kakao.com:heshed2"]}
+]
 ```
 
 ### 패턴 매칭
