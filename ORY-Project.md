@@ -74,3 +74,83 @@ Open Policy Agent 엔진을 사용
 - https://github.com/open-policy-agent/opa
 - https://www.openpolicyagent.org/docs/latest/
 
+### Keto Access Control Policies
+- https://www.ory.sh/docs/keto/engines/acp-ory
+- Access Control Policy DSL 모델을 사용함.
+- Role Based Access Control(RBAC)는 미구현된 상태(개발 리소스가 없다고)
+
+ACL 구성
+- subjects : "identity, user"
+- resources : ["member", "service", "collection" ]
+- actions : ["delete", "create", "read", "modify"]
+  - 리소스 사용 패턴(임의의 값 셋팅 가능)
+- effect : "allow/deny"
+  - 리소스에 대한 접근제어 허용여부 (임의의 값 셋팅 가능)
+
+
+- ory policy
+```json
+{
+  "subjects": ["role:kakao.com:owner"],
+  "resources": [
+    "resources:kakao.com:member",
+    "resources:kakao.com:service",
+    "resources:kakao.com:collection",
+    "resources:kakao.com:member",
+  ],
+  "actions": ["delete", "create", "read", "modify"],
+  "effect": "allow"
+}
+```
+
+RBAC 와 정확히 매칭되지 않기 때문에 RBAC 룰과 비슷한 효과를 내려면
+subjects를 identity 로 활용하지 않고 role name 으로 정의하고,
+identity -> role 은 별도의 유저 프로파일로 저장하여 role 로 찾아오는 방법이 있을 듯 하다.
+keto 서버 이외에 user:role을 가지고 있는 identity provider가 필요하겠다.
+
+member 데이터
+- 키 member:kakao.com:heshed
+```json
+{
+  "id": ["role:kakao.com:owner"],
+  "description": "kakaoenterprise member",
+  "created_at": 343434343,
+  "roles": [ "role:kakao.com:owner", "role:kakao.com:admin"]
+}
+```
+
+### 패턴 매칭
+keto는 string 매칭, glob 패턴매칭 URNs, 정규표현식, 조건문들, CIDR 조건, Subject 조건 등 다양한 기능을 제공한다.
+자세한 사항은 https://www.ory.sh/docs/keto/engines/acp-ory 에서 확인할 수 있다.
+
+```json
+{
+  "subjects": ["users:*"],
+  "actions": ["get", "create"],
+  "resources": ["resources:articles:*", "resources:{accounts,profiles}:*"],
+  "effect": "allow"
+}
+```
+
+### Best Practices
+- scope 충돌을 방지하기 위해 URN 네이밍을 작성하도록 한다.
+```
+Do not: my-resource
+Do: myorg.com:my-resource
+
+Do not: myorg.com:<subject-id>, myorg.com:<resource-id>, myorg.com:<action-id>
+Do: myorg.com:subjects:<subject-id>, myorg.com:resources:<resource-id>, myorg.com:actions:<action-id>
+Do: subjects:myorg.com:<subject-id>, resources:myorg.com:<resource-id>, actions:myorg.com:<action-id>
+```
+
+- Multi-Tenant Systems
+
+```
+Do: resources:myorg.com:tenants:<tenant-id>:<resource-id>
+```
+
+일부 환경에는 해당 조직에 속한 서브조직 및 프로젝트가 있다. 이러한 상황에서 다음 URN semantics를 사용한다.
+
+```
+Do: resources:myorg.com:organizations:<organization-id>:projects:<project-id>:<resource-id>
+```
