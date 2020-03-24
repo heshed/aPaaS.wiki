@@ -180,3 +180,70 @@ Do: resources:myorg.com:tenants:<tenant-id>:<resource-id>
 ```
 Do: resources:myorg.com:organizations:<organization-id>:projects:<project-id>:<resource-id>
 ```
+
+## ORY OathKeeper
+- incoming HTTP 리퀘스트에 대해서 권한 체크를 수행한다.
+- 클라우드 아키텍처에서 정책수행지점으로 사용할 수 있다.
+  reverse proxy로 단독으로 실행하거나, 다른 API Gateway 제품과 플러그인처럼 결합하여 사용이 가능하다. (Kong, Nginx, Envoy, AWS API Gateway,...)
+- 구현한 문제 도메인과 스코프는 Zero-Trust Network Architecture, Identity And Access Proxy (IAP)라고 부른다. (https://www.beyondcorp.com/)
+
+- ORY Oathkeeper 는 ORY Hydra, ORY Keto 와 단독으로 동작을 잘하며, Oathkeeper's Access Control Decision API 는 다른 제품들과도 잘 결합하여 동작한다.
+  - Ambassador via auth service
+  - Envoy via the External Authorization HTTP Filter
+  - AWS API Gateway via Custom Authorizers
+  - Nginx via Authentication Based on Subrequest Result
+
+### 동작 모드
+
+#### Reverse Proxy
+![img](https://d33wubrfki0l68.cloudfront.net/a7ce986e67c1b2e2b6640bd046c2026aa9a73daf/a631b/images/docs/oathkeeper/proxy.svg)
+
+Example
+
+다음과 같은 리퀘스트가 들어온다고 가정했을때
+```
+GET /my-service/whatever HTTP/1.1
+Host: oathkeeper-proxy:4455
+Authorization: bearer some-token
+```
+
+아래의 rule 을 가지고 있다면
+```json
+{
+  "id": "some-id",
+  "upstream": {
+    "url": "http://my-backend-service"
+  },
+  "match": {
+    "url": "http://oathkeeper-proxy:4455/my-service/whatever",
+    "methods": ["GET"]
+  },
+  "authenticators": [
+    {
+      "handler": "anonymous"
+    }
+  ],
+  "authorizer": {
+    "handler": "allow"
+  },
+  "mutators": [
+    {
+      "handler": "noop"
+    }
+  ]
+}
+```
+ORY Oauthkeeper 는 리퀘스트를 forward 할 것이다.
+```
+GET /my-service/whatever HTTP/1.1
+Host: my-backend-service:4455
+Authorization: bearer some-token
+```
+
+
+#### Access Control Decision API
+
+![img](https://d33wubrfki0l68.cloudfront.net/db095c88b61d8fe0850d842df2713433b77bd117/107ee/images/docs/oathkeeper/api.svg)
+
+
+#### Decision Engine
