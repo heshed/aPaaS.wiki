@@ -243,7 +243,79 @@ Authorization: bearer some-token
 
 #### Access Control Decision API
 
+리퀘스트를 verify 하기 위해 `decisoins` endpoint api 를 보내 확인할 수 있다.
+
+- GET /decisions/v1/api
+- PUT /decisions/my/other/api
+- DELETE /decisions/users?foo=?bar
+
+
 ![img](https://d33wubrfki0l68.cloudfront.net/db095c88b61d8fe0850d842df2713433b77bd117/107ee/images/docs/oathkeeper/api.svg)
 
+Example
+
+Assuming you are making the following request to ORY Oathkeeper's Access Control Decision API
+
+```
+GET /decision/my-service/whatever HTTP/1.1
+Host: oathkeeper-api:4456
+Authorization: bearer some-token
+```
+and you have the following rule defined (which allows this request)
+
+```json
+{
+  "id": "some-id",
+  "match": {
+    "url": "http://oathkeeper-api:4456/my-service/whatever",
+    "methods": ["GET"]
+  },
+  "authenticators": [
+    {
+      "handler": "noop"
+    }
+  ],
+  "authorizer": {
+    "handler": "allow"
+  },
+  "mutators": [
+    {
+      "handler": "noop"
+    }
+  ]
+}
+```
+
+then this endpoint will directly respond with HTTP Status Code 200:
+
+```
+HTTP/1.1 200 OK
+Authorization: bearer some-token
+```
+
+If any other status code is returned, the request must not be allowed, for example:
+
+```
+HTTP/1.1 401 OK
+Content-Length: 0
+Connection: Closed
+```
+
+It is also possible to have this endpoint return other error responses such as the HTTP Status Found (HTTP Status Code 302), depending configured on the error handling. Use this feature only if your Reverse Proxy supports these type of responses.
+
+Depending on the mutator defined by the access rule, the HTTP Response might contain additional or mutated HTTP Headers:
+
+```
+HTTP/1.1 200 OK
+X-User-ID: john.doe
+```
 
 #### Decision Engine
+
+1. Access Rule Matching
+2. Authentication
+3. Authorization
+4. Mutation
+  - Acess Rule 은 세션데이터를 추가하여 포워딩할 수 있다.
+  - `X-User-ID: the-user-id`  -> `Authorization: Bearer the.jwt.token`
+![img](https://d33wubrfki0l68.cloudfront.net/5ff92fddda431f7dfd4c40261b891f5d241eb0ce/209e8/images/docs/oathkeeper/pipeline.png)
